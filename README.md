@@ -92,6 +92,9 @@ curl -s -X POST http://localhost:8000/chat \
 Or use the Swagger UI at `http://localhost:8000/docs` — easiest on any platform, and it
 sidesteps shell quoting.
 
+Real request/response pairs for all four scenarios (factual, synthesis, refusal,
+multi-turn) plus edge cases are in [`samples/sample_io.md`](samples/sample_io.md).
+
 Run the tests (no API key or network needed), and optionally the answer-quality smoke
 eval (needs the index and a key):
 
@@ -171,6 +174,7 @@ scripts/
   eval.py            tiny question/expected-fact smoke eval
 tests/               chunking, routing, graph, api — run with no key
 data/                the sample policy document
+samples/             real request/response pairs (the four scenarios + edge probes)
 ```
 
 ---
