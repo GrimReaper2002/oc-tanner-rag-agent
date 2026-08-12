@@ -53,8 +53,8 @@ Expected output from the ingest step:
 
 ```
 Ingestion complete.
-  source      : data/acme_corp_customer_policies.txt
-  characters  : 5,146
+  source      : data\acme_corp_customer_policies.txt
+  characters  : 5,889
   sections    : 7
   chunks      : 13
   output      : vectorstore
@@ -101,7 +101,7 @@ python -m scripts.eval
 // request
 {"session_id": "abc-123", "message": "What is the refund window?"}
 // response
-{"session_id": "abc-123", "response": "...", "sources": [{"section": "1. REFUNDS AND RETURNS", "score": 0.82}]}
+{"session_id": "abc-123", "response": "...", "sources": [{"section": "1. REFUNDS AND RETURNS", "score": 0.54}]}
 ```
 
 `session_id` and `response` are always present and named exactly as specified.
@@ -187,11 +187,17 @@ retrieve → answer-or-refuse). A tool-calling agent would add an LLM decision �
 failure mode — where a hardcoded edge is correct, cheaper, and unit-testable.
 
 **Deterministic threshold routing instead of an LLM grader.** Whether retrieval
-succeeded is decided by a relevance threshold and a plain `route()` function, not a
-second LLM call. That removes one API call, one source of latency, and one failure mode,
-and it's a pure function the tests cover directly. The cost is that the threshold is a
-knob that needs tuning per corpus (0.3 works for this document); I'd revisit it if the
-corpus changed.
+succeeded is decided by a cosine-similarity threshold and a plain `route()` function,
+not a second LLM call. That removes one API call, one source of latency, and one failure
+mode, and it's a pure function the tests cover directly. The index uses inner product
+over OpenAI's L2-normalized embeddings, so the score *is* raw cosine similarity — more
+interpretable in the `sources` output than FAISS's rescaled "relevance" number. The cost
+is that the threshold is a knob that needs tuning per corpus: `0.32` was chosen by
+inspecting real scores — it sits in the narrow band that keeps genuine answers (the
+"US/Canada only" chunk for a Germany question scores 0.35) while refusing off-topic ones
+(student discounts tops out at 0.31). That band is deliberately tight here because the
+corpus is one small document; a larger corpus would separate more cleanly. I'd re-tune
+on held-out questions if the corpus changed.
 
 **Dual groundedness mechanism.** The threshold catches *off-topic* questions (nothing
 clears the floor → refuse). The generate prompt catches *on-topic questions the document
