@@ -1,0 +1,124 @@
+Acme Corp Customer Policies
+Last updated: March 2026
+
+1. REFUNDS AND RETURNS
+
+General policy: Customers may request a full refund within 30 days of the
+delivery date (not the order date). Refunds are processed within 5-7
+business days to the original payment method once the returned item is
+received and inspected.
+
+Category-specific rules:
+- Electronics: must be returned in original packaging with all
+  accessories. A 10% restocking fee applies to opened electronics over
+  $500. Unopened electronics are exempt from the restocking fee.
+- Clothing and apparel: must be unworn with tags attached. No restocking
+  fee applies.
+- Perishable goods (food, plants, flowers): non-returnable and
+  non-refundable once delivered, due to spoilage risk.
+- Digital products and software licenses: non-refundable once downloaded,
+  activated, or a license key has been issued.
+- Gift cards: non-refundable and cannot be exchanged for cash.
+- Items marked "Final Sale" at time of purchase: non-returnable regardless
+  of category.
+
+To initiate a refund, customers must contact support@acmecorp.example with
+their order number and reason for return within the 30-day window. Refund
+requests submitted after 30 days are evaluated case-by-case at Acme Corp's
+discretion and are not guaranteed.
+
+2. SHIPPING AND DELIVERY
+
+Standard shipping takes 5-8 business days within the continental United
+States and is free on orders over $50 (a $6.99 flat fee applies below
+that threshold). Expedited shipping (2-3 business days) costs a flat $15
+regardless of order size. Overnight shipping is available only for orders
+placed before 12 PM Eastern Time and costs $35.
+
+Acme Corp ships within the United States and Canada only. International
+shipping outside North America is not currently supported. Shipments to
+Alaska, Hawaii, and Canadian territories may take 2-4 additional business
+days beyond the standard estimate.
+
+If a package is marked delivered but not received, customers have 48
+hours to report it to support for an investigation before a replacement
+or refund can be issued. Shipping delays caused by carriers, weather, or
+customs are outside Acme Corp's control, but support can provide status
+updates using the order number.
+
+3. WARRANTY AND REPAIRS
+
+All physical products include a 1-year limited warranty covering defects
+in materials and workmanship. The warranty does not cover damage from
+misuse, unauthorized modification, water damage (unless the product is
+rated water-resistant and used within its rated limits), or normal wear
+and tear.
+
+To file a warranty claim, customers submit proof of purchase and a
+description of the defect to support@acmecorp.example. Approved claims
+result in a free repair or replacement, at Acme Corp's discretion; Acme
+Corp does not offer cash refunds for warranty claims outside the standard
+30-day return window described in Section 1.
+
+An optional Extended Protection Plan (2 additional years beyond the
+standard warranty) can be purchased at checkout. Pricing varies by product
+category and is displayed at time of purchase. The Extended Protection
+Plan additionally covers one instance of accidental damage per year,
+which the standard warranty does not.
+
+4. SUBSCRIPTIONS AND BILLING
+
+Subscription plans renew automatically on a monthly or annual cycle,
+depending on the plan selected at signup. Customers can cancel anytime
+from their account dashboard; cancellation must occur at least 24 hours
+before the renewal date to avoid being charged for the next cycle.
+Canceling does not retroactively refund the current billing period,
+except where required by local law.
+
+Failed payments are retried automatically up to three times over seven
+days. If all retries fail, the subscription is paused (not canceled) and
+the customer is notified by email. A paused subscription can be reactivated
+within 30 days by updating the payment method; after 30 days, the
+subscription is canceled and any saved preferences are deleted.
+
+Annual plans purchased mid-cycle are prorated based on the number of days
+remaining; monthly plans are not prorated.
+
+5. LOYALTY PROGRAM
+
+The Acme Rewards program is free to join and earns customers 1 point per
+$1 spent, excluding shipping and tax. Points can be redeemed at checkout
+starting at 500 points ($5 value). Points expire 12 months after the date
+they were earned if the account remains inactive (no purchases) during
+that period; active accounts do not lose points.
+
+Members who spend over $1,000 in a calendar year are upgraded to Acme
+Rewards Gold, which includes free expedited shipping on all orders and
+early access to sales. Gold status is evaluated annually each January and
+is not retroactive mid-year.
+
+6. PRIVACY AND DATA
+
+Acme Corp collects account information, order history, and browsing
+behavior on its website to personalize recommendations and process
+orders. Customers can request a copy of their data or request deletion by
+emailing privacy@acmecorp.example. Deletion requests are processed within
+30 days, except for records Acme Corp is legally required to retain (such
+as transaction records for tax purposes, kept for 7 years).
+
+Acme Corp does not sell customer data to third parties. Data may be
+shared with shipping carriers and payment processors solely to fulfill
+orders.
+
+7. CUSTOMER SUPPORT
+
+Support is available Monday through Friday, 9 AM to 6 PM Eastern Time, by
+email at support@acmecorp.example or live chat on the Acme Corp website.
+Typical response time is under 24 hours on business days; live chat
+during business hours is typically answered within 10 minutes. Acme Corp
+does not currently offer phone support.
+
+For urgent account security issues, such as suspected unauthorized
+access, customers should email security@acmecorp.example, which is
+monitored 24/7. Security-related reports are prioritized over standard
+support requests and typically receive a response within 2 hours.

@@ -1,0 +1,24 @@
+# Pinned to versions installed and verified on Python 3.11-3.14 (Windows).
+# LangChain / LangGraph are post-1.0; import paths differ from older tutorials.
+
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+
+langchain==1.3.15
+langchain-core==1.5.4
+langchain-openai==1.4.3
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+langgraph==1.2.11
+
+faiss-cpu==1.15.0
+openai==2.54.0
+tiktoken==0.13.0
+
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-dotenv==1.2.2
+
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx==0.28.1
