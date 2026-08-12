@@ -5,7 +5,7 @@ strictly from the ingested text, refuses when the answer isn't there, and rememb
 conversation within a session.
 
 Stack: **FastAPI + LangChain + LangGraph + FAISS + OpenAI**. One required endpoint,
-`POST /chat`. An explicit four-node `StateGraph` — no `create_react_agent`.
+`POST /chat`. An explicit, hand-built four-node `StateGraph` — no prebuilt agent helper.
 
 ---
 

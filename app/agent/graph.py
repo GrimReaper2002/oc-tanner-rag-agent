@@ -4,7 +4,8 @@
                                                   \\-> refuse   -> END
 
 The graph is compiled with a MemorySaver checkpointer; `thread_id=session_id` (set by
-the caller) is the only session plumbing in the codebase. No `create_react_agent`.
+the caller) is the only session plumbing in the codebase. No prebuilt agent helper is
+used; the control flow is spelled out explicitly below.
 """
 
 from __future__ import annotations
