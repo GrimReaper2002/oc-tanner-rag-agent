@@ -47,6 +47,22 @@ def test_empty_message_is_rejected_422():
     assert resp.status_code == 422
 
 
+class _RaisingGraph:
+    """Stands in for a compiled graph whose invocation blows up (e.g. provider down)."""
+
+    async def ainvoke(self, *_args, **_kwargs):
+        raise RuntimeError("provider exploded: sk-secret-should-not-leak")
+
+
+def test_upstream_failure_returns_502_without_leaking():
+    client = _client_with_graph(_RaisingGraph())
+    resp = client.post("/chat", json={"session_id": "abc-123", "message": "refund window?"})
+    assert resp.status_code == 502
+    # The safe message is returned; the raw exception text never reaches the client.
+    assert "secret" not in resp.text
+    assert "retry" in resp.json()["detail"].lower()
+
+
 def test_missing_index_returns_503():
     client = _client_with_graph(None)  # simulates index that failed to load at startup
     resp = client.post("/chat", json={"session_id": "abc-123", "message": "refund window?"})
