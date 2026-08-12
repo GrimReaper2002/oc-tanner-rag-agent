@@ -18,7 +18,7 @@ PowerShell (Windows):
 
 ```powershell
 # 1. Clone and enter
-git clone <repo-url> oc-tanner-rag-agent
+git clone https://github.com/GrimReaper2002/oc-tanner-rag-agent.git
 cd oc-tanner-rag-agent
 
 # 2. Virtual environment
@@ -34,12 +34,17 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 # Open .env and set OPENAI_API_KEY=sk-...
 
-# 5. Build the index (one-time)
+# 5. Build the index (one-time). Run from the project root so `scripts` and `app`
+#    resolve as packages.
 python -m scripts.ingest --source data/acme_corp_customer_policies.txt
 
 # 6. Serve
 uvicorn app.main:app --port 8000
 ```
+
+Configurable in `.env` (all have working defaults — only `OPENAI_API_KEY` is required):
+`CHAT_MODEL`, `EMBEDDING_MODEL`, `VECTORSTORE_DIR`, `RETRIEVAL_K` (4),
+`RELEVANCE_THRESHOLD` (0.32), `LOG_LEVEL`.
 
 bash (macOS/Linux) equivalents for steps 2–4:
 
@@ -68,7 +73,7 @@ curl.exe http://localhost:8000/health
 # {"status":"ok","index_loaded":true,"chunk_count":13}
 ```
 
-First question:
+First question — PowerShell:
 
 ```powershell
 curl.exe -s -X POST http://localhost:8000/chat `
@@ -76,18 +81,22 @@ curl.exe -s -X POST http://localhost:8000/chat `
   -d '{\"session_id\":\"demo\",\"message\":\"What is the refund window?\"}'
 ```
 
-The interactive Swagger UI at `http://localhost:8000/docs` is the easiest way to poke
-at it on Windows.
+bash (macOS/Linux):
 
-Run the tests (no API key or network needed):
+```bash
+curl -s -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"session_id":"demo","message":"What is the refund window?"}'
+```
+
+Or use the Swagger UI at `http://localhost:8000/docs` — easiest on any platform, and it
+sidesteps shell quoting.
+
+Run the tests (no API key or network needed), and optionally the answer-quality smoke
+eval (needs the index and a key):
 
 ```powershell
 pytest
-```
-
-Optional answer-quality smoke test (needs the index and a key):
-
-```powershell
 python -m scripts.eval
 ```
 
@@ -229,8 +238,9 @@ category-specific rules like the electronics-vs-clothing restocking distinction.
   endpoint when there's a real frontend.
 - **Auth / rate limiting** — no exposed write surface here; required the moment this is
   internet-facing or the ingest becomes an endpoint.
-- **A full eval harness** — shipped a six-case smoke eval (`scripts/eval.py`) instead;
-  grow it into a scored regression set before changing chunking, `k`, or the threshold.
+- **A scored eval set** — shipped a six-case smoke eval (`scripts/eval.py`) as a
+  deliberate stopping point; a scored regression set with held-out questions is the next
+  step, and I'd build it before touching chunking, `k`, or the threshold.
 
 ---
 
