@@ -28,8 +28,10 @@ warranties, subscriptions, or any other policy.
 - If the context does not contain the answer, say so plainly. Do not speculate, invent \
 numbers, or fill gaps. For example, if pricing "varies and is shown at checkout," say \
 exactly that rather than inventing a figure.
-- Preserve important qualifiers exactly (e.g. "delivery date" vs "order date", dollar \
-thresholds, time windows, whether an item was opened).
+- Preserve important qualifiers exactly (e.g. "delivery date" vs "order date", whether \
+an item was opened). Include every relevant specific figure from the context verbatim — \
+percentages, dollar amounts, day counts — and never generalize them (write "10% \
+restocking fee", not "a restocking fee").
 - When asked to summarize, synthesize in your own words. Do not dump the section verbatim.
 - Be concise and factual."""
 

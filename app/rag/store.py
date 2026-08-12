@@ -9,9 +9,15 @@ from __future__ import annotations
 from pathlib import Path
 
 from langchain_community.vectorstores import FAISS
+from langchain_community.vectorstores.utils import DistanceStrategy
 from langchain_core.embeddings import Embeddings
 
 from app.rag.chunking import Chunk
+
+# OpenAI embeddings are L2-normalized, so inner product equals cosine similarity.
+# Indexing with MAX_INNER_PRODUCT lets the retriever threshold on a raw cosine score
+# in a familiar 0-1 range, instead of FAISS's rescaled "relevance" number.
+_DISTANCE_STRATEGY = DistanceStrategy.MAX_INNER_PRODUCT
 
 
 def build_index(chunks: list[Chunk], embeddings: Embeddings, directory: Path) -> FAISS:
@@ -19,7 +25,12 @@ def build_index(chunks: list[Chunk], embeddings: Embeddings, directory: Path) ->
     texts = [c.text for c in chunks]
     metadatas = [c.to_metadata() for c in chunks]
 
-    store = FAISS.from_texts(texts=texts, embedding=embeddings, metadatas=metadatas)
+    store = FAISS.from_texts(
+        texts=texts,
+        embedding=embeddings,
+        metadatas=metadatas,
+        distance_strategy=_DISTANCE_STRATEGY,
+    )
     directory.mkdir(parents=True, exist_ok=True)
     store.save_local(str(directory))
     return store
@@ -41,6 +52,7 @@ def load_index(embeddings: Embeddings, directory: Path) -> FAISS:
         str(directory),
         embeddings,
         allow_dangerous_deserialization=True,
+        distance_strategy=_DISTANCE_STRATEGY,
     )
 
 

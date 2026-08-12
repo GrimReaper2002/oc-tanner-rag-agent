@@ -32,9 +32,12 @@ class Settings(BaseSettings):
     # Vector store location (relative paths resolve against the process CWD).
     vectorstore_dir: Path = Path("vectorstore")
 
-    # Retrieval knobs.
+    # Retrieval knobs. The threshold is a raw cosine similarity (0-1); a chunk must
+    # clear it to be used, else the agent refuses. 0.32 was tuned against the real
+    # questions: it keeps genuine answers (incl. "US/Canada only" for a Germany query)
+    # while refusing off-topic ones (e.g. student discounts).
     retrieval_k: int = 4
-    relevance_threshold: float = 0.3
+    relevance_threshold: float = 0.32
 
     log_level: str = "INFO"
 
